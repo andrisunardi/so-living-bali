@@ -48,8 +48,6 @@ new #[Lazy] class extends Component {
             $rentalTypes = [PropertyRentalType::Yearly->value, PropertyRentalType::Both->value];
         }
 
-        dd($this->availableDate);
-
         $service = new PropertyService();
         // prettier-ignore
         $properties = $service->index(
