@@ -67,6 +67,15 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @method static Builder<static>|Area withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Area withoutTrashed()
  *
+ * @property string|null $description
+ * @property string|null $description_id
+ * @property string|null $description_fr
+ * @property-read string|null $translate_description
+ *
+ * @method static Builder<static>|Area whereDescription($value)
+ * @method static Builder<static>|Area whereDescriptionFr($value)
+ * @method static Builder<static>|Area whereDescriptionId($value)
+ *
  * @mixin \Eloquent
  */
 #[ObservedBy([AreaObserver::class])]

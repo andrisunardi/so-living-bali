@@ -64,6 +64,14 @@ use Spatie\Activitylog\Traits\LogsActivity;
  *
  * @property-read Collection<int, Contact> $contacts
  * @property-read int|null $contacts_count
+ * @property string|null $description
+ * @property string|null $description_id
+ * @property string|null $description_fr
+ * @property-read string|null $translate_description
+ *
+ * @method static Builder<static>|District whereDescription($value)
+ * @method static Builder<static>|District whereDescriptionFr($value)
+ * @method static Builder<static>|District whereDescriptionId($value)
  *
  * @mixin \Eloquent
  */

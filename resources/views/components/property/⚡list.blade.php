@@ -10,8 +10,7 @@ use Livewire\Attributes\On;
 use Livewire\Attributes\Reactive;
 use Livewire\Attributes\Url;
 
-new #[Lazy] class extends Component
-{
+new #[Lazy] class extends Component {
     public string $area = '';
 
     #[Url(except: [])]
@@ -49,8 +48,24 @@ new #[Lazy] class extends Component
             $rentalTypes = [PropertyRentalType::Yearly->value, PropertyRentalType::Both->value];
         }
 
-        $service = new PropertyService;
-        $properties = $service->index(availableDate: $this->availableDate, districts: $this->districts, areas: $this->areas, bedrooms: $this->bedrooms, livingStyle: $this->livingStyle, rentalTypes: $rentalTypes, listingTypes: $listingTypes, prices: $this->prices, statuses: $statuses, paginate: true, perPage: 12);
+        dd($this->availableDate);
+
+        $service = new PropertyService();
+        // prettier-ignore
+        $properties = $service->index(
+            availableDate: $this->availableDate,
+            districts: $this->districts,
+            areas: $this->areas,
+            bedrooms: $this->bedrooms,
+            livingStyle: $this->livingStyle,
+            rentalTypes: $rentalTypes,
+            listingTypes: $listingTypes,
+            prices: $this->prices,
+            statuses: $statuses,
+            paginate: true,
+            perPage: 12,
+        );
+
         $properties->loadMissing(['area', 'district', 'image']);
 
         return $properties;

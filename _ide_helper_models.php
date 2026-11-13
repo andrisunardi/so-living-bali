@@ -61,6 +61,13 @@ namespace App\Models{
  * @method static Builder<static>|Area withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Area withoutTrashed()
  * @mixin \Eloquent
+ * @property string|null $description
+ * @property string|null $description_id
+ * @property string|null $description_fr
+ * @property-read string|null $translate_description
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Area whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Area whereDescriptionFr($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Area whereDescriptionId($value)
  */
 	class Area extends \Eloquent {}
 }
@@ -180,6 +187,13 @@ namespace App\Models{
  * @property-read Collection<int, Contact> $contacts
  * @property-read int|null $contacts_count
  * @mixin \Eloquent
+ * @property string|null $description
+ * @property string|null $description_id
+ * @property string|null $description_fr
+ * @property-read string|null $translate_description
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|District whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|District whereDescriptionFr($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|District whereDescriptionId($value)
  */
 	class District extends \Eloquent {}
 }
@@ -492,12 +506,19 @@ namespace App\Models{
  * @property int $sale_price
  * @property PropertyCurrency|null $currency
  * @property PropertyOwnershipType|null $ownership_type
+ * @property bool $has_leasehold
+ * @property int $leasehold_price
+ * @property bool $has_freehold
+ * @property int $freehold_price
  * @property Carbon|null $lease_expiry_date
  * @property PropertyLeaseExtensionAvailable|null $lease_extension_available
  * @property string|null $lease_extension_terms_or_price
  * @property bool $payment_plan_available
  * @property string|null $payment_plan_details
  * @property string|null $developer_name
+ * @property string|null $video_tour
+ * @property string|null $floor_plan
+ * @property array<array-key, mixed>|null $highlights
  * @property int $price_per_are
  * @property string|null $land_size_in_ares
  * @property string|null $road_frontage
@@ -537,11 +558,11 @@ namespace App\Models{
  * @method static Builder<static>|Property both()
  * @method static Builder<static>|Property commercial()
  * @method static Builder<static>|Property couple()
- * @method static Builder<static>|Property currencyOther()
  * @method static Builder<static>|Property designLover()
  * @method static Builder<static>|Property eSolar()
  * @method static Builder<static>|Property enclosed()
  * @method static Builder<static>|Property escalate()
+ * @method static Builder<static>|Property eur()
  * @method static \Database\Factories\PropertyFactory factory($count = null, $state = [])
  * @method static Builder<static>|Property family()
  * @method static Builder<static>|Property fixed()
@@ -611,11 +632,13 @@ namespace App\Models{
  * @method static Builder<static>|Property whereEligibleForPremium($value)
  * @method static Builder<static>|Property whereEligibleForUpper($value)
  * @method static Builder<static>|Property whereEnsuiteBathrooms($value)
+ * @method static Builder<static>|Property whereFloorPlan($value)
  * @method static Builder<static>|Property whereFolderId($value)
  * @method static Builder<static>|Property whereFullLegalDocumentation($value)
  * @method static Builder<static>|Property whereFullyFurnished($value)
  * @method static Builder<static>|Property whereGoogleMapsUrl($value)
  * @method static Builder<static>|Property whereGuestToilet($value)
+ * @method static Builder<static>|Property whereHighlights($value)
  * @method static Builder<static>|Property whereId($value)
  * @method static Builder<static>|Property whereImagePath($value)
  * @method static Builder<static>|Property whereImb($value)
@@ -640,6 +663,7 @@ namespace App\Models{
  * @method static Builder<static>|Property whereMonthlyInclusions($value)
  * @method static Builder<static>|Property whereMonthlyPrice($value)
  * @method static Builder<static>|Property whereName($value)
+ * @method static Builder<static>|Property whereNearby($value)
  * @method static Builder<static>|Property whereNoFestiveVenueNearby($value)
  * @method static Builder<static>|Property whereNoOngoing($value)
  * @method static Builder<static>|Property whereNoiseSourceIdentified($value)
@@ -685,6 +709,7 @@ namespace App\Models{
  * @method static Builder<static>|Property whereUpdatedBy($value)
  * @method static Builder<static>|Property whereUsabilityLimitations($value)
  * @method static Builder<static>|Property whereUserId($value)
+ * @method static Builder<static>|Property whereVideoTour($value)
  * @method static Builder<static>|Property whereView($value)
  * @method static Builder<static>|Property whereVillaName($value)
  * @method static Builder<static>|Property whereVisitDate($value)
@@ -697,6 +722,12 @@ namespace App\Models{
  * @method static Builder<static>|Property withoutTrashed()
  * @method static Builder<static>|Property yearly()
  * @mixin \Eloquent
+ * @property-read string $sale_area_slug
+ * @property-read string $sale_url
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereFreeholdPrice($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereHasFreehold($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereHasLeasehold($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereLeaseholdPrice($value)
  */
 	class Property extends \Eloquent {}
 }
@@ -799,6 +830,45 @@ namespace App\Models{
  * @mixin \Eloquent
  */
 	class Standard extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $name
+ * @property string|null $job
+ * @property string|null $company
+ * @property string $word
+ * @property int|null $created_by
+ * @property int|null $updated_by
+ * @property int|null $deleted_by
+ * @property \Illuminate\Support\Carbon $created_at
+ * @property \Illuminate\Support\Carbon $updated_at
+ * @property \Illuminate\Support\Carbon|null $deleted_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activities
+ * @property-read int|null $activities_count
+ * @property-read \App\Models\User|null $createdBy
+ * @property-read \App\Models\User|null $deletedBy
+ * @property-read \App\Models\User|null $updatedBy
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial onlyTrashed()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereCompany($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereCreatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereDeletedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereDeletedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereJob($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereUpdatedBy($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereWord($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial withTrashed(bool $withTrashed = true)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial withoutTrashed()
+ */
+	class Testimonial extends \Eloquent {}
 }
 
 namespace App\Models{

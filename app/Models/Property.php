@@ -342,6 +342,14 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @method static Builder<static>|Property withoutTrashed()
  * @method static Builder<static>|Property yearly()
  *
+ * @property-read string $sale_area_slug
+ * @property-read string $sale_url
+ *
+ * @method static Builder<static>|Property whereFreeholdPrice($value)
+ * @method static Builder<static>|Property whereHasFreehold($value)
+ * @method static Builder<static>|Property whereHasLeasehold($value)
+ * @method static Builder<static>|Property whereLeaseholdPrice($value)
+ *
  * @mixin \Eloquent
  */
 #[ObservedBy([PropertyObserver::class])]
