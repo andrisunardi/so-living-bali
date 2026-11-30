@@ -11,7 +11,7 @@
         <button type="button" data-bedroom-dropdown
             class="btn d-flex justify-content-between align-items-center border w-100 dropdown-toggle"
             data-bs-toggle="dropdown" data-bs-auto-close="outside" data-bs-display="static">
-            @if ($bedrooms)
+            @if ($bedrooms ?? [])
                 {{ collect($bedrooms)->map(fn($bedroom) => PropertyBedroom::from($bedroom)->description())->join(', ') }}
             @else
                 {{ trans('index.all') }}
