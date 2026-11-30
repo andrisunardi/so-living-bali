@@ -91,7 +91,7 @@ new #[Lazy] class extends Component {
             </div>
 
             <div class="accordion" id="faqs">
-                @foreach ($faqs as $faq)
+                @foreach ($faqs ?? [] as $faq)
                     <div class="accordion-item" wire:key="faq-{{ $faq->id }}">
                         <h2 class="accordion-header">
                             <button class="accordion-button {{ $loop->first ? '' : 'collapsed' }}" type="button"
