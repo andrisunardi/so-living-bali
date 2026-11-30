@@ -103,7 +103,7 @@
 
     <div class="row">
         <div class="col-4">
-            {{ trans('property.carpot') }}
+            {{ trans('property.carport') }}
         </div>
         <div class="col-8">
             0

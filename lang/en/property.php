@@ -246,6 +246,6 @@ return [
     'type' => 'Type',
     'status' => 'Status',
 
-    'carpot' => 'Carpot',
+    'carport' => 'Carport',
     'floors' => 'Floors',
 ];

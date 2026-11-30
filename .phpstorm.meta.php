@@ -4455,7 +4455,7 @@ namespace PHPSTORM_META {
 'property.similar_properties','property.frequently_asked_questions','property.about_this_property','property.about_the_area','property.ownership_and_legal_information',
 'property.price_per_are','property.land_size_in_ares','property.road_frontage','property.land_contour','property.subdivision_possible',
 'property.minimum_purchase_size','property.operational_risk','property.operational_risk_level','property.comments_if_medium_or_high','property.final_decision',
-'property.type','property.status','property.carpot','property.floors','service.title',
+'property.type','property.status','property.carport','property.floors','service.title',
 'service.description','service.our_services.title','service.our_services.description','service.our_services.request_a_service','service.our_standard.title',
 'service.our_standard.description','service.cta.title','service.cta.description','service.cta.button_name','theme.theme',
 'theme.light','theme.dark','theme.auto','validation.attributes.access_token','validation.attributes.address',

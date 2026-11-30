@@ -216,7 +216,7 @@ return [
     'final_decision' => 'Décision finale',
     'type' => 'Type',
     'status' => 'Statut',
-    'carpot' => 'Carport / Abri voiture',
+    'carport' => 'Carport / Abri voiture',
     'floors' => 'Étages',
 
 ];

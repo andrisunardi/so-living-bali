@@ -216,7 +216,7 @@ return [
     'final_decision' => 'Keputusan Akhir',
     'type' => 'Tipe',
     'status' => 'Status',
-    'carpot' => 'Carport',
+    'carport' => 'Carport',
     'floors' => 'Jumlah Lantai',
 
 ];

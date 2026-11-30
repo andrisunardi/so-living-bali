@@ -60,14 +60,14 @@ namespace App\Models{
  * @method static Builder<static>|Area whereUpdatedBy($value)
  * @method static Builder<static>|Area withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Area withoutTrashed()
- * @mixin \Eloquent
  * @property string|null $description
  * @property string|null $description_id
  * @property string|null $description_fr
  * @property-read string|null $translate_description
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Area whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Area whereDescriptionFr($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Area whereDescriptionId($value)
+ * @method static Builder<static>|Area whereDescription($value)
+ * @method static Builder<static>|Area whereDescriptionFr($value)
+ * @method static Builder<static>|Area whereDescriptionId($value)
+ * @mixin \Eloquent
  */
 	class Area extends \Eloquent {}
 }
@@ -186,14 +186,14 @@ namespace App\Models{
  * @method static Builder<static>|District withoutTrashed()
  * @property-read Collection<int, Contact> $contacts
  * @property-read int|null $contacts_count
- * @mixin \Eloquent
  * @property string|null $description
  * @property string|null $description_id
  * @property string|null $description_fr
  * @property-read string|null $translate_description
- * @method static \Illuminate\Database\Eloquent\Builder<static>|District whereDescription($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|District whereDescriptionFr($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|District whereDescriptionId($value)
+ * @method static Builder<static>|District whereDescription($value)
+ * @method static Builder<static>|District whereDescriptionFr($value)
+ * @method static Builder<static>|District whereDescriptionId($value)
+ * @mixin \Eloquent
  */
 	class District extends \Eloquent {}
 }
@@ -721,13 +721,13 @@ namespace App\Models{
  * @method static Builder<static>|Property withTrashed(bool $withTrashed = true)
  * @method static Builder<static>|Property withoutTrashed()
  * @method static Builder<static>|Property yearly()
- * @mixin \Eloquent
  * @property-read string $sale_area_slug
  * @property-read string $sale_url
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereFreeholdPrice($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereHasFreehold($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereHasLeasehold($value)
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereLeaseholdPrice($value)
+ * @method static Builder<static>|Property whereFreeholdPrice($value)
+ * @method static Builder<static>|Property whereHasFreehold($value)
+ * @method static Builder<static>|Property whereHasLeasehold($value)
+ * @method static Builder<static>|Property whereLeaseholdPrice($value)
+ * @mixin \Eloquent
  */
 	class Property extends \Eloquent {}
 }
@@ -842,14 +842,14 @@ namespace App\Models{
  * @property int|null $created_by
  * @property int|null $updated_by
  * @property int|null $deleted_by
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon $updated_at
- * @property \Illuminate\Support\Carbon|null $deleted_at
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \Spatie\Activitylog\Models\Activity> $activities
+ * @property Carbon $created_at
+ * @property Carbon $updated_at
+ * @property Carbon|null $deleted_at
+ * @property-read Collection<int, Activity> $activities
  * @property-read int|null $activities_count
- * @property-read \App\Models\User|null $createdBy
- * @property-read \App\Models\User|null $deletedBy
- * @property-read \App\Models\User|null $updatedBy
+ * @property-read User|null $createdBy
+ * @property-read User|null $deletedBy
+ * @property-read User|null $updatedBy
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial onlyTrashed()
@@ -867,6 +867,7 @@ namespace App\Models{
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial whereWord($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial withTrashed(bool $withTrashed = true)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Testimonial withoutTrashed()
+ * @mixin \Eloquent
  */
 	class Testimonial extends \Eloquent {}
 }
