@@ -54,7 +54,7 @@ new #[Lazy] class extends Component {
             </div>
 
             <div class="row row-cols-1 row-cols-sm-2 justify-content-end g-4">
-                @foreach ($properties as $property)
+                @foreach ($properties ?? [] as $property)
                     <div class="col" wire:key="property-{{ $property->id }}">
                         <div class="ratio ratio-16x9 overflow-hidden">
                             <a draggable="false" href="{{ route('property.detail', ['slug' => $property['slug']]) }}"
