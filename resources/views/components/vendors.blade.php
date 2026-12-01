@@ -28,8 +28,6 @@
 
 {{-- @include('vendors.tom-select') --}}
 
-@include('vendors.snowflakes')
-
 {{-- CMS-only vendors: heavy editors/pickers/selects not used on the public site. --}}
 @if (Route::is('cms.*'))
     @include('vendors.flatpickr')
