@@ -98,6 +98,9 @@ class PropertyEditForm extends Form
     #[Validate('nullable|integer|min:0|max:255')]
     public ?int $number_of_floors = null;
 
+    #[Validate('nullable|integer|min:0|max:255')]
+    public ?int $carport = null;
+
     #[Validate('nullable|integer|min:0|max:9999999999')]
     public ?int $outdoor_area_size = null;
 
@@ -408,6 +411,7 @@ class PropertyEditForm extends Form
         $this->land_size = $property->land_size;
         $this->building_size = $property->building_size;
         $this->number_of_floors = $property->number_of_floors;
+        $this->carport = $property->carport;
         $this->outdoor_area_size = $property->outdoor_area_size;
         $this->pool_size = $property->pool_size;
 

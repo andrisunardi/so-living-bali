@@ -178,6 +178,7 @@ return [
         'body_id' => 'Corps ID',
         'body' => 'Corps',
         'building_size' => 'Surface construite',
+        'carport' => 'Carport / Abri voiture',
         'code' => 'Code',
         'company' => 'Société',
         'job' => 'Emploi',

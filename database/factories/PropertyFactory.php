@@ -69,6 +69,7 @@ class PropertyFactory extends Factory
             'land_size' => fake()->numberBetween(1, 100),
             'building_size' => fake()->numberBetween(1, 100),
             'number_of_floors' => fake()->numberBetween(1, 100),
+            'carport' => fake()->numberBetween(0, 10),
             'outdoor_area_size' => fake()->numberBetween(1, 100),
             'pool_size' => fake()->numberBetween(1, 100),
 
