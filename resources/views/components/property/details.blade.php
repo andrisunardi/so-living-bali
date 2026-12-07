@@ -106,7 +106,7 @@
             {{ trans('property.carport') }}
         </div>
         <div class="col-8">
-            0
+            {{ $property->carport ?? 0 }}
         </div>
     </div>
 

@@ -66,6 +66,28 @@
     </div>
 
     <div class="col-sm-6">
+        <label class="form-label" for="carport">
+            {{ trans('property.carport') }}
+        </label>
+        <div class="input-group">
+            <div class="input-group-text">
+                <span class="fas fa-car fa-fw "></span>
+            </div>
+            <input type="number" class="form-control" id="carport" name="carport" min="0" max="255"
+                placeholder="{{ trans('index.ex') . '. 1' }}" wire:model="form.carport"
+                wire:offline.class="disabled" wire:offline.attr="disabled" wire:loading.class="disabled"
+                wire:loading.attr="disabled">
+        </div>
+        <div class="form-text">
+            {{ trans('helper.min') }} : 0,
+            {{ trans('helper.max') }} : 255
+        </div>
+        @error('form.carport')
+            <div class="form-text text-danger">{{ $message }}</div>
+        @enderror
+    </div>
+
+    <div class="col-sm-6">
         <label class="form-label" for="outdoor_area_size">
             {{ trans('property.outdoor_area_size') }}
         </label>

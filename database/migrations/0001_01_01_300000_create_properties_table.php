@@ -40,6 +40,7 @@ return new class extends Migration
             $table->integer('land_size')->nullable();
             $table->integer('building_size')->unsigned()->nullable();
             $table->tinyInteger('number_of_floors')->unsigned()->nullable();
+            $table->tinyInteger('carport')->unsigned()->nullable();
             $table->integer('outdoor_area_size')->unsigned()->nullable();
             $table->string('pool_size', 50)->nullable();
 

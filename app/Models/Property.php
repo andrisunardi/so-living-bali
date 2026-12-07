@@ -63,6 +63,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @property int|null $land_size
  * @property int|null $building_size
  * @property int|null $number_of_floors
+ * @property int|null $carport
  * @property int|null $outdoor_area_size
  * @property string|null $pool_size
  * @property int|null $number_of_bathrooms
@@ -387,6 +388,7 @@ class Property extends Model
         'land_size',
         'building_size',
         'number_of_floors',
+        'carport',
         'outdoor_area_size',
         'pool_size',
 
@@ -520,6 +522,7 @@ class Property extends Model
             'land_size' => 'integer',
             'building_size' => 'integer',
             'number_of_floors' => 'integer',
+            'carport' => 'integer',
             'outdoor_area_size' => 'integer',
             'pool_size' => 'string',
 

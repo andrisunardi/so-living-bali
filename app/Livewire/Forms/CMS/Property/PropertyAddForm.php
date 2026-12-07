@@ -95,6 +95,9 @@ class PropertyAddForm extends Form
     #[Validate('nullable|integer|min:1|max:255')]
     public ?int $number_of_floors = null;
 
+    #[Validate('nullable|integer|min:0|max:255')]
+    public ?int $carport = null;
+
     #[Validate('nullable|integer|min:1|max:9999999999')]
     public ?int $outdoor_area_size = null;
 

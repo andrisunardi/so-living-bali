@@ -178,6 +178,7 @@ return [
         'body_id' => 'Body ID',
         'body' => 'Body',
         'building_size' => 'Building Size',
+        'carport' => 'Carport',
         'code' => 'Code',
         'company' => 'Company',
         'job' => 'Job',

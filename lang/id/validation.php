@@ -178,6 +178,7 @@ return [
         'body_id' => 'Isi ID',
         'body' => 'Isi',
         'building_size' => 'Luas Bangunan',
+        'carport' => 'Carport',
         'code' => 'Kode',
         'company' => 'Perusahaan',
         'job' => 'Pekerjaan',
