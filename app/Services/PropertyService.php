@@ -823,7 +823,7 @@ class PropertyService
 
                 preg_match('/place\/([^\/]+)/', $finalUrl, $place);
 
-                if (empty($data['address'])) {
+                if (empty($data['address'] ?? null)) {
                     $data['address'] = isset($place[1])
                         ? urldecode(str_replace('+', ' ', $place[1]))
                         : null;
