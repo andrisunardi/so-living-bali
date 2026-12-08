@@ -132,28 +132,6 @@
     </div>
 
     <div class="col-sm-6">
-        <label class="form-label" for="price_per_are">
-            {{ trans('property.price_per_are') }}
-        </label>
-        <div class="input-group">
-            <div class="input-group-text">
-                <span class="fas fa-rupiah-sign fa-fw "></span>
-            </div>
-            <input type="number" class="form-control" id="price_per_are" name="price_per_are" min="1"
-                max="999999999" placeholder="{{ trans('index.ex') . '. 1000000000' }}"
-                wire:model="form.price_per_are" wire:offline.class="disabled" wire:offline.attr="disabled"
-                wire:loading.class="disabled" wire:loading.attr="disabled">
-        </div>
-        <div class="form-text">
-            {{ trans('helper.min') }} : 1,
-            {{ trans('helper.max') }} : 999999999
-        </div>
-        @error('form.price_per_are')
-            <div class="form-text text-danger">{{ $message }}</div>
-        @enderror
-    </div>
-
-    <div class="col-sm-6">
         <label class="form-label" for="land_size_in_ares">
             {{ trans('property.land_size_in_ares') }}
         </label>

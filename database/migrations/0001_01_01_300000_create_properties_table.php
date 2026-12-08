@@ -131,7 +131,7 @@ return new class extends Migration
             $table->string('floor_plan')->nullable();
             $table->json('highlights')->nullable();
 
-            $table->unsignedBigInteger('price_per_are')->default(0);
+            $table->unsignedBigInteger('price_per_are')->nullable();
             $table->string('land_size_in_ares', 100)->nullable();
             $table->string('road_frontage', 100)->nullable();
             $table->unsignedTinyInteger('land_contour')->nullable();
