@@ -4,7 +4,7 @@
 ])
 
 <div class="row g-4">
-    <div class="col-lg-6">
+    <div class="col-12">
         @if ($property->latitude && $property->longitude)
             <div class="rounded-4 border overflow-hidden position-relative">
                 <div id="sale-map" class="w-100 ratio ratio-4x3 rounded-4 z-0"></div>
@@ -15,7 +15,7 @@
         @endif
     </div>
 
-    <div class="col-lg-6">
+    {{-- <div class="col-lg-6">
         <h3 class="h5 fw-semibold mb-3">{{ trans('property.nearby') }}</h3>
         @if (! empty($nearby))
             <ul class="list-group list-group-flush">
@@ -29,7 +29,7 @@
         @else
             <p class="text-body-secondary mb-0">{{ trans('property.no_nearby_places') }}</p>
         @endif
-    </div>
+    </div> --}}
 </div>
 
 @if ($property->latitude && $property->longitude)
