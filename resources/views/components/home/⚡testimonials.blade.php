@@ -51,7 +51,7 @@ new #[Lazy] class extends Component
 @endplaceholder
 
 <div>
-    @if ($testimonials->isNotEmpty())
+    @if (filled($testimonials))
         <section class="py-5">
             <div class="container-md py-5">
                 <div class="d-grid gap-4">

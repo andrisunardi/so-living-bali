@@ -16,7 +16,7 @@
                 </div>
                 <div>
                     <span class="fas fa-bed fa-fw"></span>
-                    @if ($bedrooms)
+                    @if ($bedrooms ?? [])
                         {{ collect($bedrooms)->map(fn($bedroom) => PropertyBedroom::from($bedroom)->description())->join(', ') }}
                     @else
                         {{ trans('index.all') }}

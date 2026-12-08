@@ -444,6 +444,7 @@ namespace App\Models{
  * @property int|null $land_size
  * @property int|null $building_size
  * @property int|null $number_of_floors
+ * @property int|null $carport
  * @property int|null $outdoor_area_size
  * @property string|null $pool_size
  * @property int|null $number_of_bathrooms
@@ -728,6 +729,7 @@ namespace App\Models{
  * @method static Builder<static>|Property whereHasLeasehold($value)
  * @method static Builder<static>|Property whereLeaseholdPrice($value)
  * @mixin \Eloquent
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Property whereCarport($value)
  */
 	class Property extends \Eloquent {}
 }

@@ -98,7 +98,7 @@ new #[Lazy] class extends Component
             <livewire:guide.category lazy />
 
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
-                @foreach ($guides as $guide)
+                @foreach ($guides ?? [] as $guide)
                     <div class="col" wire:key="guide-{{ $guide->id }}">
                         <div class="ratio ratio-16x9 overflow-hidden">
                             <a draggable="false" href="{{ route('guide.detail', ['slug' => $guide->slug]) }}"

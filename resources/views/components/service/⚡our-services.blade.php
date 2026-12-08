@@ -71,7 +71,7 @@ new #[Lazy] class extends Component {
             </div>
 
             <div class="row row-cols-1 row-cols-lg-3 justify-content-end g-4">
-                @foreach ($services as $service)
+                @foreach ($services ?? [] as $service)
                     <div class="col" wire:key="service-{{ $service['id'] }}">
                         <div class="card h-100">
                             <img draggable="false"

@@ -350,6 +350,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
  * @method static Builder<static>|Property whereHasFreehold($value)
  * @method static Builder<static>|Property whereHasLeasehold($value)
  * @method static Builder<static>|Property whereLeaseholdPrice($value)
+ * @method static Builder<static>|Property whereCarport($value)
  *
  * @mixin \Eloquent
  */
